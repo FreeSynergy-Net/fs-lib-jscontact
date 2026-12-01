@@ -20,6 +20,7 @@ fn is_empty_map<T>(m: &Map<T>) -> bool {
 
 /// A JSContact card (RFC 9553).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Card {
     /// JSON `@type`; must be `"Card"`.
     #[serde(rename = "@type", default)]

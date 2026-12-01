@@ -7,6 +7,7 @@ macro_rules! sub_object {
     ($(#[$m:meta])* $name:ident { $( $(#[$fm:meta])* $f:ident : $t:ty ),* $(,)? }) => {
         $(#[$m])*
         #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+        #[non_exhaustive]
         #[serde(default)]
         pub struct $name {
             #[serde(rename = "@type", default, skip_serializing_if = "Option::is_none")]

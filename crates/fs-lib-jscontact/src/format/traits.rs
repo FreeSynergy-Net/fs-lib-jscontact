@@ -10,6 +10,7 @@ use crate::error::Result;
 ///
 /// Pattern: none (plain value) — media type and bytes, nothing else.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Original {
     /// Media type of the source, e.g. `text/vcard`.
     pub media_type: String,
@@ -19,6 +20,7 @@ pub struct Original {
 
 /// A card read from a foreign format, with the untouched source text when there is one.
 #[derive(Clone, Debug)]
+#[non_exhaustive]
 pub struct ImportedCard {
     /// The converted, validated card.
     pub card: Card,

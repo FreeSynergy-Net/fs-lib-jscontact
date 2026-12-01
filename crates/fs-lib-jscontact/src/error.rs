@@ -5,6 +5,7 @@
 
 /// One validation problem, with a JSON-pointer-like path into the card.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Issue {
     /// JSON-pointer-like path, e.g. `/emails/e1`.
     pub path: String,
@@ -23,6 +24,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 
 /// Everything that can go wrong when reading, writing or checking a card.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum Error {
     /// The card violates RFC 9553 (all problems listed).
     #[error("card violates RFC 9553: {}", .0.iter().map(ToString::to_string).collect::<Vec<_>>().join("; "))]

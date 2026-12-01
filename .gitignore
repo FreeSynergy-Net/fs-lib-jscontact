@@ -1,1 +1,3 @@
 target/
+# Libraries commit no lock file (only end products do): CI resolves fresh against the registry
+Cargo.lock

@@ -4,7 +4,7 @@ The JSContact card (RFC 9553) as a plain library: typed model, validation, JSON 
 
 ## State
 
-Version 0.0.1, moved out of `fs-people-core` (see CHANGELOG). No clock, no id source, no store, no fs-* dependency.
+Version 0.1.0, moved out of `fs-people-core` (see CHANGELOG). No clock, no id source, no store, no fs-* dependency.
 
 ## Pattern map (ADR 0043)
 
