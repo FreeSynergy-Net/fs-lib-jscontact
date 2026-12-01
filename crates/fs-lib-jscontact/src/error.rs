@@ -13,6 +13,16 @@ pub struct Issue {
     pub message: String,
 }
 
+impl Issue {
+    /// A problem at `path` (JSON-pointer-like) with a `message`.
+    pub fn new(path: impl Into<String>, message: impl Into<String>) -> Self {
+        Issue {
+            path: path.into(),
+            message: message.into(),
+        }
+    }
+}
+
 impl std::fmt::Display for Issue {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}: {}", self.path, self.message)

@@ -18,6 +18,16 @@ pub struct Original {
     pub bytes: Vec<u8>,
 }
 
+impl Original {
+    /// An original of the given media type and raw bytes.
+    pub fn new(media_type: impl Into<String>, bytes: impl Into<Vec<u8>>) -> Self {
+        Original {
+            media_type: media_type.into(),
+            bytes: bytes.into(),
+        }
+    }
+}
+
 /// A card read from a foreign format, with the untouched source text when there is one.
 #[derive(Clone, Debug)]
 #[non_exhaustive]
@@ -28,7 +38,14 @@ pub struct ImportedCard {
     pub original: Option<Original>,
 }
 
-/// Reads cards from the text of one foreign format.
+impl ImportedCard {
+    /// An imported card with its untouched source, if there is one.
+    pub fn new(card: Card, original: Option<Original>) -> Self {
+        ImportedCard { card, original }
+    }
+}
+
+/// Pattern: Strategy — reads cards from the text of one foreign format (each format is an adapter).
 pub trait Importer: Send + Sync {
     /// Media type this importer reads (e.g. `text/vcard`).
     fn media_type(&self) -> &'static str;
@@ -47,7 +64,7 @@ pub trait Importer: Send + Sync {
 /// The items of a file, as they are read.
 pub type ImportItems<'a> = Box<dyn Iterator<Item = Result<ImportedCard>> + Send + 'a>;
 
-/// Writes one card as text of one foreign format.
+/// Pattern: Strategy — writes one card as text of one foreign format (each format is an adapter).
 pub trait Exporter: Send + Sync {
     /// Media type this exporter produces.
     fn output_media_type(&self) -> &'static str;
