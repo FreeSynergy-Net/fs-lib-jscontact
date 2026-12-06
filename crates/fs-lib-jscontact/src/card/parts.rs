@@ -119,47 +119,29 @@ sub_object!(
 );
 
 sub_object!(
-    EmailAddress {
+    labelled EmailAddress {
         #[serde(default)]
         address: String,
-        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-        contexts: BTreeMap<String, bool>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        pref: Option<u32>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        label: Option<String>,
     }
 );
 
 sub_object!(
-    Phone {
+    labelled Phone {
         #[serde(default)]
         number: String,
         #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
         features: BTreeMap<String, bool>,
-        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-        contexts: BTreeMap<String, bool>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        pref: Option<u32>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        label: Option<String>,
     }
 );
 
 sub_object!(
-    OnlineService {
+    labelled OnlineService {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         service: Option<String>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         uri: Option<String>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         user: Option<String>,
-        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-        contexts: BTreeMap<String, bool>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        pref: Option<u32>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        label: Option<String>,
     }
 );
 
